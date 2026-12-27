@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useStatusDaftar } from "@/lib/pendaftaran";
 
 export default function MainHero() {
+  const status = useStatusDaftar();
   return (
     <>
       <section className="main-hero">
@@ -13,15 +15,15 @@ export default function MainHero() {
                 Indonesia International Applied Science Project Olympiad
               </h1>
               <div className="main-hero-btns">
-                {/* <a href="registration/homeregist" className="main-hero-btn">
-                  Registration Here !&nbsp;<span aria-hidden>→</span>
-                </a> */}
-                <a className="main-hero-btn">
-                  Close Registration!&nbsp;<span aria-hidden>→</span>
-                </a>
-                {/* <a className="main-hero-btn">
-                  Coming Soon 2026&nbsp;<span aria-hidden>→</span>
-                </a> */}
+                {status === "buka" ? (
+                  <Link href="/registration/homeregist" className="main-hero-btn">
+                    Register for I2ASPO 2027&nbsp;<span aria-hidden>→</span>
+                  </Link>
+                ) : (
+                  <span className="main-hero-btn" style={{ cursor: "default", visibility: status ? "visible" : "hidden" }}>
+                    {status === "tutup" ? "Registration Closed" : "Coming Soon 2027"}
+                  </span>
+                )}
                 <a
                   href="https://drive.google.com/drive/folders/1DADiqHJT_I9OH9LFaT1J65Mo2zBsW9Hb?usp=sharing"
                   target="_blank"
