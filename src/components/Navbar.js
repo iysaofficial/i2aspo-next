@@ -39,6 +39,11 @@ const menu = [
     label: "Certificate",
     submenu: [
       {
+        label: "Certificate for Supervisors 2026",
+        target: "_blank",
+        href: "https://drive.google.com/drive/folders/13tg28sCr8Fu7asM56F4ZfEDwvH5c220A?usp=sharing",
+      },
+      {
         label: "Certificate for Supervisors 2025 (Offline)",
         target: "_blank",
         href: "https://drive.google.com/drive/u/0/folders/1wDsPLrU5VXpmG1YJJwZHzfFxVYqiJcxj?usp=sharing",
@@ -228,7 +233,7 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               </li>
-            )
+            ),
           )}
         </ul>
         <button
@@ -341,7 +346,7 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               </li>
-            )
+            ),
           )}
         </ul>
       </aside>
